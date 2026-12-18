@@ -452,5 +452,10 @@ function viewPhoto(name,input){
   c.hidden=!window.isAdmin;c.onclick=()=>{d.close();input.click()};d.showModal();
 }
 </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script> 
 </body>
 </html>

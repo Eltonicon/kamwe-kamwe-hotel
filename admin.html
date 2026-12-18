@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kamwe Kamwe Staff Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #f8fafc; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #14213d; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #1e293b; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
+    button { background: #1f4e8c; color: #fff; cursor: pointer; border: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; font-size: 14px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Kamwe Kamwe Hotel &amp; Spa — Staff Console</strong>
+    <button id="logoutBtn" class="hidden" type="button">Lock</button>
+  </header>
+  <main>
+    <section id="loginBox" class="card">
+      <h2>Staff Sign In</h2>
+      <form id="loginForm">
+        <input id="passcode" type="password" placeholder="Enter staff passcode" required />
+        <button type="submit">Unlock Dashboard</button>
+      </form>
+      <p id="loginError" style="color:#fca5a5;"></p>
+    </section>
+
+    <section id="dashBox" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Live Guest Orders &amp; Bookings</h2>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Guest</th>
+            <th>Room/Table</th>
+            <th>Type</th>
+            <th>Total (UGX)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'kamwe_admin_token';
+    const loginBox = document.getElementById('loginBox');
+    const dashBox = document.getElementById('dashBox');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const ordersBody = document.getElementById('ordersBody');
+
+    function getToken() { return sessionStorage.getItem(STORAGE_KEY) || ''; }
+
+    async function loadOrders() {
+      const res = await fetch('/api/admin/orders', {
+        headers: { Authorization: `Bearer ${getToken()}` }
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem(STORAGE_KEY);
+        syncUi();
+        return;
+      }
+      const data = await res.json();
+      ordersBody.innerHTML = (data.orders || []).map((o) => `
+        <tr>
+          <td>${o.id}</td>
+          <td>${o.guest_name}<br><small>${o.phone}</small></td>
+          <td>${o.room_or_table}</td>
+          <td>${o.service_type}</td>
+          <td>${Number(o.total_ugx).toLocaleString()}</td>
+          <td>
+            <select data-id="${o.id}" class="statusSelect">
+              ${['pending', 'preparing', 'completed', 'cancelled'].map((s) =>
+                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`
+              ).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function syncUi() {
+      const authed = Boolean(getToken());
+      loginBox.classList.toggle('hidden', authed);
+      dashBox.classList.toggle('hidden', !authed);
+      logoutBtn.classList.toggle('hidden', !authed);
+      if (authed) loadOrders();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const passcode = document.getElementById('passcode').value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode })
+      });
+      if (!res.ok) {
+        document.getElementById('loginError').textContent = 'Invalid passcode.';
+        return;
+      }
+      const { token } = await res.json();
+      sessionStorage.setItem(STORAGE_KEY, token);
+      document.getElementById('passcode').value = '';
+      document.getElementById('loginError').textContent = '';
+      syncUi();
+    });
+
+    ordersBody.addEventListener('change', async (e) => {
+      if (!e.target.classList.contains('statusSelect')) return;
+      await fetch(`/api/admin/orders/${e.target.dataset.id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${getToken()}`
+        },
+        body: JSON.stringify({ status: e.target.value })
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadOrders);
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      syncUi();
+    });
+
+    syncUi();
+  </script>
+</body>
+</html>

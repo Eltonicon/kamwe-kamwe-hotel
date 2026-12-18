@@ -1,0 +1,21 @@
+﻿{
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "images/icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "images/icon-512.png"
+                  }
+              ],
+    "description":  "Order food, book rooms, and request services at Kamwe Kamwe Hotel \u0026 Spa in Kasese.",
+    "background_color":  "#14213d",
+    "theme_color":  "#1f4e8c",
+    "name":  "Kamwe Kamwe Hotel \u0026 Spa",
+    "start_url":  "./index.html",
+    "display":  "standalone",
+    "short_name":  "Kamwe Kamwe"
+}

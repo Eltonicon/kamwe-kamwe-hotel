@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kamwe Kamwe Hotel &amp; Spa</title>
+<meta name="claude:search" content="A prototype hotel guest app. Guests order room service, request housekeeping and see hotel information on a simple phone-style screen. A demo concierge and room service app.">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#132b2a;--mute:#566b69;--accent:#0d6e63;--on:#fff;--line:#cddbd7;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1b;--card:#182a28;--ink:#e6f0ee;--mute:#9db3af;--accent:#5cc7b6;--on:#08201d;--line:#2c4441;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c1b;--card:#182a28;--ink:#e6f0ee;--mute:#9db3af;--accent:#5cc7b6;--on:#08201d;--line:#2c4441;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1.25rem}
+h1{font:600 1.8rem/1.2 Georgia,serif;margin:0}
+p{margin:.25rem 0;color:var(--mute)}
+nav{display:flex;gap:.5rem;margin:1.25rem 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:.5rem;padding:.55rem .8rem;cursor:pointer}
+nav button{flex:1 1 30%}
+button[aria-pressed="true"],.go{background:var(--accent);color:var(--on);border-color:var(--accent)}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+li small{display:block;color:var(--mute)}
+#log{margin-top:1.5rem}
+h1{background:linear-gradient(120deg,#7b2ff7,#d6246e,#c2410c);color:#fff;padding:1.5rem 1.25rem;border-radius:1rem;margin-bottom:.75rem}
+nav button{color:#fff;border:3px solid transparent;font-weight:600}
+nav button:nth-child(1){background:#c2410c}
+nav button:nth-child(2){background:#6d28d9}
+nav button:nth-child(3){background:#0f766e}
+nav button:nth-child(4){background:#be185d}
+nav button:nth-child(5){background:#1d4ed8}
+nav button[aria-pressed="true"]{border-color:#facc15;box-shadow:0 0 0 2px var(--ink)}
+li{background:var(--card);border:0;border-left:.5rem solid #f97316;border-radius:.75rem;padding:.8rem;margin-bottom:.6rem}
+li:nth-child(3n+2){border-left-color:#8b5cf6}
+li:nth-child(3n){border-left-color:#14b8a6}
+.go{background:#be185d;color:#fff;border-color:#be185d}
+nav{flex-wrap:wrap}
+.pic{flex:none;width:4.5rem;height:4.5rem;display:grid;place-items:center;border:1px dashed var(--line);border-radius:.5rem;overflow:hidden;font-size:.75rem;text-align:center;cursor:pointer;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pic:focus-within{outline:2px solid var(--accent)}
+li>div{flex:1}
+.big li{flex-direction:column;align-items:stretch}
+.big .pic{width:100%;height:12rem}
+:root{--grad:linear-gradient(135deg,#3730a3,#7e22ce,#be185d);--line:#c4b5fd}
+h1,.go,nav button:nth-child(n),nav button[aria-pressed="true"]{background:var(--grad);color:#fff}
+nav button:nth-child(n){opacity:1;background:linear-gradient(135deg,#4338ca,#6d28d9)}
+nav button[aria-pressed="true"]:nth-child(n){background:linear-gradient(135deg,#7e22ce,#be185d);border-color:#facc15}
+.go{border:0}
+li:nth-child(n){border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+:root:root:root{--bg:#fff;--card:#fff;--ink:#132b2a;--mute:#4b5563;--line:#c4b5fd;--accent:#6d28d9;color-scheme:light}
+:root:root:root{--grad:linear-gradient(135deg,#14213d,#1f4e8c);--line:#d9dee7;--ink:#14213d;--accent:#1f4e8c}
+body h1{font-weight:500;border-radius:.5rem;padding:2rem 1.25rem}
+nav{gap:.4rem}
+nav button:nth-child(n){background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:.9rem}
+nav button[aria-pressed="true"]:nth-child(n){background:var(--grad);color:#fff;border-color:#14213d}
+li:nth-child(n){border:1px solid var(--line);background:#fff;border-radius:.5rem;box-shadow:0 2px 8px rgba(20,33,61,.07)}
+.go{border-radius:.35rem;font-size:.9rem}
+li.cat:nth-child(n){border:0;box-shadow:none;padding:.75rem 0 0;margin-bottom:.4rem}
+.cat h2{font:600 1.2rem Georgia,serif;margin:0;color:var(--accent)}
+select{font:inherit;padding:.4rem;border:1px solid var(--line);border-radius:.35rem;background:#fff;color:var(--ink)}
+li{flex-wrap:wrap}
+#pay{margin-top:1rem}
+summary{cursor:pointer;font-weight:600}
+input:not([type=file]){font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:.35rem;max-width:100%}
+body h1,body .go:nth-child(n){background:linear-gradient(120deg,#1f4e8c,#0f766e,#7e22ce);color:#fff}
+nav button:nth-child(n){border-width:2px;border-color:#1f4e8c}
+nav button:nth-child(5n+2){border-color:#0f766e}
+nav button:nth-child(5n+3){border-color:#7e22ce}
+nav button:nth-child(5n+4){border-color:#be185d}
+nav button:nth-child(5n){border-color:#b45309}
+li:nth-child(n):not(.cat){border-left:6px solid #1f4e8c}
+li:nth-child(3n+2):not(.cat){border-left-color:#0f766e}
+li:nth-child(3n):not(.cat){border-left-color:#b45309}
+.cat h2{color:#7e22ce}
+dialog{border:0;border-radius:.75rem;padding:1.5rem;max-width:20rem;text-align:center;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#14213dcc}
+dialog button{display:block;width:100%;margin:.4rem 0}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.menu li{flex-direction:column;align-items:stretch;justify-content:flex-start;margin:0;gap:.5rem;overflow-wrap:anywhere}
+.menu li>div{flex:0 0 auto}
+.menu li.cat{grid-column:1/-1}
+.menu .pic{width:100%;height:6rem}
+.menu .go{margin-top:auto}
+.menu .go::before{content:"+ ";font-weight:700;font-size:1.1em}
+main{padding-bottom:6rem}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #d9dee7;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom,0px))}
+#bar button{flex:1;min-width:0;border:0;font-size:.8rem;padding:.55rem .2rem}
+#bar button[aria-current="true"]{background:linear-gradient(120deg,#1f4e8c,#7e22ce);color:#fff}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;border:1px solid #d9dee7;border-radius:.75rem;padding:.6rem}
+.hub li:nth-child(n):not(.cat){display:flex;margin:0;padding:0;border:0;box-shadow:none}
+.hub .go{width:100%;min-height:4.5rem;font-size:.85rem;padding:.4rem}
+.hub{gap:0;grid-template-columns:1fr}
+body .hub .go:nth-child(n){background:#fff;color:#14213d;border:0;border-bottom:1px solid #d9dee7;border-radius:0;min-height:0;text-align:left;font-size:1rem;padding:.8rem .5rem}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#14213d,#1f4e8c 55%,#7e22ce);color:#fff;text-align:center;transition:opacity .5s}
+#splash.gone{opacity:0;pointer-events:none}
+#splash h2{font:600 1.5rem Georgia,serif;margin:1rem}
+#splash p{color:#ffffffb0;font-size:.85rem}
+#dish{font-size:6rem;line-height:1;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.4) rotate(-15deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#dish{animation:none}}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;padding:.5rem 0 .75rem}
+#top input{width:100%;font-size:1rem;padding:.7rem .9rem;border:2px solid #1f4e8c;border-radius:2rem}
+h1,#splash h2{text-align:center}
+.nm{display:block;font:400 clamp(2.6rem,12vw,3.6rem)/1.1 'Great Vibes','Brush Script MT',cursive;color:#fde68a;text-shadow:0 2px 10px #0006}
+.sub{display:block;margin-top:.3rem;font:500 .95rem/1.2 Cinzel,Georgia,serif;letter-spacing:.45em;text-transform:uppercase;color:#fff}
+.sub::before,.sub::after{content:"✦";margin:0 .6rem;color:#fde68a;font-size:.7rem}
+body{background:linear-gradient(160deg,#ffffff 0%,#e8f4ff 50%,#cfe8ff 100%) fixed;min-height:100vh}
+#top{background:#ffffffb3;backdrop-filter:blur(6px)}
+body h1{border-radius:0 0 50% 50%/0 0 3.5rem 3.5rem;padding-bottom:2.5rem;margin-bottom:1rem}
+#bar{background:#fff;border-top:3px solid #0f766e}
+#bar button{border-radius:.6rem;margin:0 .15rem;font-weight:600}
+#bar button:nth-child(1){background:#e0f2fe;color:#075985}
+#bar button:nth-child(2){background:#fce7f3;color:#9d174d}
+#bar button:nth-child(3){background:#ffedd5;color:#9a3412}
+#bar button:nth-child(4){background:#ede9fe;color:#5b21b6}
+#bar button[aria-current="true"]:nth-child(1){background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff}
+#bar button[aria-current="true"]:nth-child(2){background:linear-gradient(135deg,#be185d,#f472b6);color:#fff}
+#bar button[aria-current="true"]:nth-child(3){background:linear-gradient(135deg,#c2410c,#fb923c);color:#fff}
+#bar button[aria-current="true"]:nth-child(4){background:linear-gradient(135deg,#6d28d9,#a78bfa);color:#fff}
+:root:root:root{--grad:linear-gradient(135deg,#14213d,#1f4e8c);--accent:#1f4e8c}
+body h1,body .go:nth-child(n){background:var(--grad)}
+nav button:nth-child(n){border-color:#1f4e8c}
+li:nth-child(n):not(.cat){border-left:6px solid #1f4e8c}
+.cat h2{color:#1f4e8c}
+#bar{border-top-color:#1f4e8c}
+#bar button:nth-child(n){background:#e8f1fb;color:#14213d}
+#bar button[aria-current="true"]:nth-child(n){background:var(--grad);color:#fff}
+#splash{background:linear-gradient(135deg,#14213d,#1f4e8c)}
+li:nth-child(n):not(.cat){position:relative}
+button[aria-label^="Favourite"]{position:absolute;top:.4rem;right:.4rem;width:2rem;height:2rem;padding:0;border-radius:50%;display:grid;place-items:center;line-height:1;font-size:1.1rem;background:#fff;color:#1f4e8c;border:1px solid #1f4e8c;box-shadow:0 1px 4px #0003;z-index:2}
+#photo{max-width:96vw;padding:.75rem;background:#111;color:#fff}
+#photo img{display:block;max-width:100%;max-height:78vh;margin:auto;object-fit:contain;border-radius:.5rem;cursor:zoom-out}
+#photo button{background:#fff;color:#14213d}
+nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button:nth-child(n){flex:0 0 auto;border-radius:999px;padding:.55rem 1.1rem;white-space:nowrap}
+li:nth-child(n):not(.cat){border:1px solid #bcd6f2;border-radius:1.5rem;padding:1rem}
+.menu .pic{width:6.5rem;height:6.5rem;border-radius:50%;margin:0 auto}
+.menu li{text-align:center}
+.menu li>div{width:100%}
+body h1{border-radius:999px;padding:.7rem 1.25rem;margin:0 0 .75rem}
+.nm{font-size:clamp(1.8rem,8vw,2.4rem)}
+.sub{font-size:.7rem;letter-spacing:.3em;margin-top:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="splash" role="presentation"><div id="dish" aria-hidden="true">🍛</div><h2><span class="nm">Kamwe Kamwe</span><span class="sub">Hotel &amp; Spa</span></h2><p>Tap to skip</p></div>
+<main>
+<div id="top"><input id="search" type="search" placeholder="🔍 Search food, rooms, services" aria-label="Search the whole app"></div>
+<h1><span class="nm">Kamwe Kamwe</span><span class="sub">Hotel &amp; Spa</span></h1>
+<p id="status" role="status">Connecting…</p>
+<nav></nav>
+<div id="dates" hidden><label>Check in <input type="date" id="in"></label> <label>Check out <input type="date" id="out"></label><p id="msg" role="alert"></p></div>
+<ul id="list"></ul>
+<p><button id="live" hidden>Share my live location</button> <small id="livemsg" role="status"></small></p>
+<div id="where" hidden><p><label>Choose your delivery type <select id="dtype" onchange="document.getElementById('addr').hidden=this.selectedIndex>1"><option>Room delivery</option><option>Delivery outside the hotel</option><option>Eat at the restaurant</option><option>Pick up</option></select></label></p><p id="addr"><input id="spot" aria-label="Delivery location" placeholder="Room number or delivery address"> <button id="gps">Use my location</button></p><p id="wmsg" role="alert"></p></div>
+<section id="cart" aria-live="polite"></section>
+<details id="pay" hidden><summary>Pay by mobile money</summary><p><select id="net" aria-label="Mobile money network"><option>MTN</option><option>Airtel</option></select></p><img id="logo" height="48" alt="" hidden><p id="payto">The hotel has not added a payment number yet. Please pay at the front desk.</p>
+<input id="amt" inputmode="numeric" aria-label="Amount paid in UGX" placeholder="Amount paid (UGX)"> <input id="tx" aria-label="Transaction ID" placeholder="Transaction ID"> <button id="paid" class="go" disabled>Send payment details</button></details>
+<section id="log" aria-live="polite"></section>
+</main>
+<script>
+const data={
+"Food menu":[["Breakfast"],["Rolex and tea","UGX 15,000","Order","A rolled chapati with eggs and vegetables, served with hot tea."],["Fruit platter","UGX 12,000","Order","A fresh mix of seasonal fruit."],["Main meals"],["Grilled tilapia","UGX 38,000","Order","Whole grilled tilapia served with your choice of side."],["Chicken luwombo","UGX 35,000","Order","Chicken slow cooked in banana leaves with rich groundnut sauce."],["Beans and matooke","UGX 18,000","Order","Steamed matooke with a warm bean stew."],["Drinks"],["Fresh passion juice","UGX 8,000","Order","Freshly squeezed passion fruit juice."],["African tea","UGX 6,000","Order","Spiced milk tea, served hot."]],
+"Book a room":[["Budget rooms"],["Budget single room","1 single bed. Ask for price","Book"],["Budget double room","1 single bed. Ask for price","Book"],["Budget twin room","2 single beds. Ask for price","Book"],["Deluxe rooms"],["Deluxe double room","1 double bed. Ask for price","Book"]],
+"Services":[["Spa treatment","Ask for price","Request"],["Tours and transport","Ask the front desk","Request"],["Towels or sheets","Extra fee","Request"],["Room cleaning","Ask the front desk","Request"]],
+"Showroom":[["Rooms","Comfortable and well furnished"],["Garden and terrace","A peaceful place to relax"],["Restaurant and bar","Local and international meals"]],
+"Hotel info":[["Welcome","Your comfortable home in Kasese, the gateway to adventure. Ideal for tourists, hikers, safari guests, business travellers and families"],["Our spa","Relax with professional spa treatments"],["Restaurant and bar","Local and international meals served with warm Ugandan hospitality"],["Friendly staff","Ask us about tours and transport"],["Language","English"],["About us","Apartment-style stays in Kasese with a garden, terrace, bar and free WiFi"],["In your room","Balcony, private bathroom with shower and bidet, slippers, TV, wardrobe, air conditioning and soundproofing"],["Security and parking","24-hour security and free private parking on site"],["Families","Family rooms available"],["Location","Kasese, Western Uganda, about 2 km from Kasese Airport"],["Nearby","Rwenzori Mountains and Queen Elizabeth National Park"],["Check-in","15:00 to 18:00. Tell us your arrival time"],["Check-out","08:00 to 11:00"],["Front desk","Open 24 hours"],["Facilities","Spa, restaurant, bar, garden, free WiFi and parking"],["House rules","No smoking, pets or parties"],["Children","All ages welcome. No cots or extra beds"]]};
+const nav=document.querySelector('nav'),list=document.getElementById('list'),log=document.getElementById('log'),sent=[];
+function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+let photos={};try{photos=JSON.parse(localStorage.getItem('photos'))||{}}catch(e){}
+function pic(name,tab){
+  const l=el('label'),i=el('input');l.className='pic';
+  if(photos[name]){const m=el('img');m.src=photos[name];m.alt=name;l.append(m)}else l.append('Add photo');
+  i.type='file';i.accept='image/*';i.setAttribute('aria-label','Add or change photo of '+name);
+  i.onchange=async()=>{try{
+    const b=await createImageBitmap(i.files[0]),c=el('canvas'),s=Math.min(1,640/b.width);
+    c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    photos[name]=c.toDataURL('image/jpeg',.7);window.sharePhoto?.(name,photos[name]);show(tab);
+    localStorage.setItem('photos',JSON.stringify(photos));
+  }catch(e){log.prepend(el('p','That photo could not be saved. Try another or a smaller one.'))}};
+  if(photos[name]){l.tabIndex=0;l.setAttribute('role','button');l.setAttribute('aria-label','View photo of '+name);l.onclick=()=>viewPhoto(name,i);l.onkeydown=e=>{if(e.key==='Enter')viewPhoto(name,i)};return l}
+  if(!window.isAdmin){l.textContent='No photo';l.style.cursor='default';return l}
+  l.append(i);return l;
+}
+let disc={},due=0,current,soldOut=[];
+function price(tab,n){const p=disc[tab]||0,m=/UGX ([\d,]+)/.exec(n||'');return p&&m?n.replace(m[1],Math.round(+m[1].replace(/,/g,'')*(1-p/100)).toLocaleString('en-US'))+' ('+p+'% off)':n}
+let favs={};try{favs=JSON.parse(localStorage.getItem('favs'))||{}}catch(e){}
+function keepFavs(){try{localStorage.setItem('favs',JSON.stringify(favs))}catch(e){}}
+function heart(name,tab){const b=el('button',favs[name]?'♥':'♡');b.setAttribute('aria-label','Favourite '+name);b.setAttribute('aria-pressed',!!favs[name]);
+  b.onclick=()=>{if(favs[name])delete favs[name];else favs[name]=tab;keepFavs();b.textContent=favs[name]?'♥':'♡';b.setAttribute('aria-pressed',!!favs[name])};return b}
+let cart=[];
+function drawCart(){
+  const box=document.getElementById('cart');document.getElementById('where').hidden=!cart.some(c=>c.food);if(!cart.length){box.replaceChildren();return}
+  const total=cart.reduce((t,c)=>t+c.cost,0),ul=el('ul'),go=el('button','Place order');go.className='go';
+  [...new Set(cart.map(c=>c.item))].forEach(name=>{const same=cart.filter(c=>c.item===name),sum=same.reduce((t,c)=>t+c.cost,0),li=el('li',same.length+' × '+name+': UGX '+sum.toLocaleString('en-US')),less=el('button','−'),more=el('button','+');
+    less.setAttribute('aria-label','One fewer '+name);more.setAttribute('aria-label','One more '+name);
+    less.onclick=()=>{cart.splice(cart.lastIndexOf(same[same.length-1]),1);drawCart()};more.onclick=()=>{cart.push({...same[0]});drawCart()};li.append(less,more);ul.append(li)});
+  go.onclick=()=>{if(needAccount())return;const to=document.getElementById('spot').value.trim(),msg=document.getElementById('wmsg');
+    const type=document.getElementById('dtype'),needs=type.selectedIndex<2;
+    if(cart.some(c=>c.food)&&needs&&!to){msg.textContent='Enter your room number or address, or use your location.';document.getElementById('spot').focus();return}
+    msg.textContent='';sent.push(...cart.map(c=>c.food?c.item+' ('+type.value+')'+(needs?' | Deliver to: '+to:''):c.item));cart=[];drawCart();draw();due+=total;const p=document.getElementById('pay');document.getElementById('amt').value=due;p.hidden=false;p.open=true;p.scrollIntoView({block:'nearest'})};
+  box.replaceChildren(el('h2','Your order, UGX '+total.toLocaleString('en-US')),ul,go);
+}
+function show(tab){current=tab;list.dataset.v=tab;list.hidden=false;
+  list.className=tab==='Showroom'?'big':tab==='Food menu'?'menu':'';
+  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+  document.getElementById('dates').hidden=tab!=='Book a room';
+  list.replaceChildren(...data[tab].map(([name,note,action,desc])=>{
+    const li=el('li'),d=el('div',name);if(note===undefined){li.className='cat';li.append(el('h2',name));return li}d.append(el('small',price(tab,note)));if(tab!=='Hotel info')li.append(pic(name,tab));li.append(d);if(action)li.append(heart(name,tab));
+    if(action){const b=el('button',action);b.className='go';const add=()=>{let item=name;if(action==='Book'){const a=document.getElementById('in').value,z=document.getElementById('out').value,m=document.getElementById('msg');if(!a||!z||z<=a){m.textContent='Choose a check-in date and a later check-out date.';return}m.textContent='';item=name+', '+a+' to '+z}if(disc[tab])item+=', '+disc[tab]+'% off';const m=/UGX ([\d,]+)/.exec(price(tab,note));if(!m){if(needAccount())return;sent.push(item);draw();return}const nights=action==='Book'?(new Date(document.getElementById('out').value)-new Date(document.getElementById('in').value))/864e5:1;cart.push({item,cost:+m[1].replace(/,/g,'')*nights,food:action==='Order'});drawCart()};b.onclick=()=>action==='Order'?detail(name,price(tab,note),desc,add):add();if(action==='Order'&&soldOut.includes(name)){b.disabled=true;b.textContent='Not available';b.onclick=null;li.style.opacity='.6'}li.append(b)}
+    return li}));
+}
+function draw(){log.replaceChildren(el('strong','Your requests'),...sent.map(n=>el('p',n)))}
+Object.keys(data).forEach(t=>{const b=el('button',t);b.dataset.tab=t;b.onclick=()=>show(t);nav.append(b)});
+document.getElementById('gps').onclick=()=>{const msg=document.getElementById('wmsg'),no=()=>{msg.textContent='Your location is not available here. Please type your address.'};
+  if(!navigator.geolocation)return no();
+  msg.textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{document.getElementById('spot').value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);msg.textContent='Location added.'},no,{timeout:10000})};
+show('Food menu');
+</script>
+<script>
+(async()=>{
+  const status=document.getElementById('status'),say=t=>status.textContent=t;
+  const off='Ordering is not available in this view, so requests are not sent.';
+  try{
+    const db=await window.claude?.use('db'),user=await window.claude?.use('user');
+    const uid=db&&user?await user.id():null;
+    if(!uid){say(off);return}
+    const ref=db.doc('requests/'+uid),base=draw;
+    let saved=0,chain=Promise.resolve();
+    const save=()=>{chain=chain.then(async()=>{
+      const add=sent.slice(saved);if(!add.length)return;
+      const s=await ref.get(),old=s.exists?s.data().items:[];
+      await ref.set({items:[...old,...add.map(t=>({t,at:new Date().toISOString(),done:false,who:window.who||''}))]});
+      saved+=add.length;say('Sent to the hotel.');
+    }).catch(()=>say('Your request was not sent. Please call the front desk.'))};
+    draw=()=>{base();save()};
+    say('Choose what you need.');save();window.getOrders=()=>ref.get().then(s=>s.exists?s.data().items:[]);
+    db.doc('settings/discounts').onSnapshot(s=>{disc=s.exists?s.data():{};if(window.adminOpen)window.adminRender();else show(current)},()=>say('Discounts could not be loaded.'));
+    let pay={};
+    const paid=document.getElementById('paid'),amt=document.getElementById('amt'),tx=document.getElementById('tx'),net=document.getElementById('net');
+    const showPay=()=>{const to=pay[net.value];paid.disabled=!to;
+      const g=document.getElementById('logo'),src=String(pay[net.value+'Logo']||'');g.hidden=!src.startsWith('data:image/');if(!g.hidden){g.src=src;g.alt=net.value+' logo'}
+      document.getElementById('payto').textContent=to?'Send money by '+net.value+' to '+to+', then enter the details below. The hotel will confirm your payment.':'The hotel has not added an '+net.value+' number yet. Please pay at the front desk.'};
+    net.onchange=showPay;
+    paid.onclick=()=>{if(!amt.value.trim()||!tx.value.trim()){say('Enter the amount and transaction ID.');return}
+      sent.push(net.value+' payment to check: UGX '+amt.value.trim()+', transaction '+tx.value.trim());amt.value=tx.value='';due=0;document.getElementById('pay').hidden=true;draw()};
+    db.doc('settings/payment').onSnapshot(s=>{pay=s.exists?s.data():{};showPay();
+      if(window.adminOpen)window.adminRender()},()=>say('Payment details could not be loaded.'));
+    const payRow=()=>{const li=el('li','Mobile money numbers and names'),b=el('button','Save numbers');
+      const boxes=['MTN','Airtel'].map(n=>{const i=el('input');i.value=pay[n]||'';i.placeholder=n+' number and name';i.setAttribute('aria-label',i.placeholder);li.append(i);return i});
+      b.onclick=()=>db.doc('settings/payment').set({...pay,MTN:boxes[0].value.trim(),Airtel:boxes[1].value.trim()}).then(()=>say('Payment numbers saved.')).catch(()=>say('Could not save the numbers.'));li.append(b);
+      ['MTN','Airtel'].forEach(n=>{const l=el('label',n+' logo: '),f=el('input');f.type='file';f.accept='image/*';
+        f.onchange=async()=>{try{const m=await createImageBitmap(f.files[0]),c=el('canvas'),s=Math.min(1,160/m.width,160/m.height);c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);
+          await db.doc('settings/payment').set({...pay,[n+'Logo']:c.toDataURL('image/png')});say(n+' logo saved.')}catch(e){say('Could not save that logo.')}};
+        l.append(f);li.append(l)});
+      return li};
+    const live=document.getElementById('live'),lm=document.getElementById('livemsg'),mine=db.doc('locations/'+uid);let watch=null,last=0;
+    const stop=text=>{navigator.geolocation.clearWatch(watch);watch=null;live.textContent='Share my live location';lm.textContent=text;mine.set({pos:'',at:''}).catch(()=>{lm.textContent='Could not clear your location. Close the app to stop updates.'})};
+    live.hidden=!navigator.geolocation;
+    live.onclick=()=>{if(watch!==null)return stop('Sharing stopped.');
+      live.textContent='Stop sharing';lm.textContent='Finding your location…';last=0;
+      watch=navigator.geolocation.watchPosition(p=>{if(watch===null||Date.now()-last<15000)return;last=Date.now();
+        mine.set({pos:p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6),at:new Date().toISOString()}).then(()=>{if(watch!==null)lm.textContent='The hotel can see your location while this app is open.'}).catch(()=>{lm.textContent='Your location was not sent.'})},
+        ()=>stop('Location is not available here. Please type your address when ordering.'))};
+    const pref=db.doc('data/users/'+uid+'/profile');
+    window.saveProfile=p=>pref.set(p).catch(()=>say('Your details were not saved for next time.'));
+    pref.get().then(s=>{if(s.exists&&!window.who)window.setGuest(s.data())}).catch(()=>{});
+    window.wipe=()=>Promise.all([pref.delete(),mine.delete()]);
+    let splashFoods=[];
+    db.doc('settings/splash').onSnapshot(s=>{splashFoods=s.exists&&Array.isArray(s.data().foods)?s.data().foods:[];try{if(splashFoods.length)localStorage.setItem('splashFoods',JSON.stringify(splashFoods));else localStorage.removeItem('splashFoods')}catch(e){}if(window.adminOpen&&!splashBox.matches(':focus'))splashBox.value=splashFoods.join(' ')},()=>{});
+    const splashBox=el('input'),splashSave=el('button','Save pictures'),splashLi=el('li','Opening screen pictures');
+    splashBox.placeholder='Emoji or words, separated by spaces';splashBox.setAttribute('aria-label','Opening screen pictures');splashBox.value='';splashLi.append(splashBox,splashSave);
+    splashSave.onclick=()=>{const foods=splashBox.value.split(/\s+/).filter(Boolean).slice(0,12);
+      db.doc('settings/splash').set({foods}).then(()=>say(foods.length?'Opening screen saved. Guests see it the next time they open the app after their first visit.':'Opening screen reset to the default pictures.')).catch(()=>say('Could not save the pictures.'))};
+    const splashRow=()=>{if(!splashBox.value&&splashFoods.length)splashBox.value=splashFoods.join(' ');return splashLi};
+    const baseMenu=data['Food menu'],dishCol='settings/menu/dishes';let dishes=[];
+    db.collection(dishCol).onSnapshot(s=>{dishes=s.docs.map(x=>({id:x.id,...x.data()}));
+      dishes.forEach(x=>{if(String(x.photo||'').startsWith('data:image/'))photos[x.name]=x.photo});
+      rebuild();
+      if(window.adminOpen)window.adminRender();else if(current==='Food menu'&&!list.hidden&&list.className==='menu')show(current)},()=>say('New dishes could not be loaded.'));
+    const form=el('li','Add a new dish'),dn=el('input'),dp=el('input'),df=el('input'),add=el('button','Add dish');
+    dn.placeholder='Dish name';dp.placeholder='Price in UGX';dp.inputMode='numeric';df.type='file';df.accept='image/*';[dn,dp,df].forEach((i,k)=>i.setAttribute('aria-label',['Dish name','Price in UGX','Dish photo'][k]));const dd=el('input');dd.placeholder='Short description';dd.setAttribute('aria-label','Dish description');form.append(dn,dp,dd,df,add);
+    add.onclick=async()=>{const name=dn.value.trim(),price=+dp.value.replace(/[,\s]/g,'');
+      if(!name||!(price>0)){say('Enter a dish name and a price.');return}
+      add.disabled=true;try{let photo='';if(df.files[0]){const m=await createImageBitmap(df.files[0]),c=el('canvas'),s=Math.min(1,400/m.width,400/m.height);c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.65)}
+        await db.doc(dishCol+'/d'+Date.now()).set({name,price,photo,desc:dd.value.trim().slice(0,300)});dn.value=dp.value=dd.value=df.value='';say('Dish added.')}catch(e){say('The dish was not added. Try a smaller photo.')}add.disabled=false};
+    const dishRows=()=>[form,...dishes.map(x=>{const li=el('li',x.name+', UGX '+Number(x.price).toLocaleString('en-US')),b=el('button','Remove dish');b.onclick=()=>db.doc(dishCol+'/'+x.id).delete().catch(()=>say('Could not remove the dish.'));li.append(b);return li})];
+    const tabs=['Food menu','Book a room','Services','Showroom','Hotel info'],defaults=JSON.parse(JSON.stringify(data)),contentCol='settings/content/items';let content={},sec='Requests';
+    function parse(text){return text.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,80).map(l=>{if(l.startsWith('#'))return[l.replace(/^#+\s*/,'')];const p=l.split('|').map(s=>s.trim()),a=['Order','Book','Request'].includes(p[2])?p[2]:undefined;return a?[p[0],p[1]||'',a,p.slice(3).join(' | ')]:[p[0],p[1]||'']})}
+    const serialize=rows=>rows.map(r=>r.length===1?'# '+r[0]:r[0]+' | '+r[1]+(r[2]?' | '+r[2]:'')+(r[3]?' | '+r[3]:'')).join('\n');
+    function rebuild(){tabs.forEach(t=>{data[t]=content[t]!==undefined?parse(content[t]):defaults[t]});
+      if(dishes.length)data['Food menu']=[['Latest dishes'],...dishes.map(x=>[String(x.name),'UGX '+Number(x.price).toLocaleString('en-US'),'Order',String(x.desc||'')]),...data['Food menu']]}
+    const refresh=()=>{if(window.adminOpen)window.adminRender();else if(current&&list.dataset.v===current&&!list.hidden)show(current)};
+    const ed=el('li'),sel=el('select'),ta=el('textarea'),save=el('button','Save changes'),reset=el('button','Restore original'),hint=el('small','One item per line: Name | Details or price | Order (or Book or Request). Start a line with # for a heading. Example: Chicken | UGX 25,000 | Order');
+    tabs.forEach(t=>sel.append(el('option',t)));sel.setAttribute('aria-label','Section to edit');ta.rows=14;ta.style.cssText='width:100%;font:inherit';ta.setAttribute('aria-label','Edit this section');ed.style.display='block';ed.append(sel,hint,ta,save,reset);
+    const load=()=>{ta.value=content[sel.value]!==undefined?content[sel.value]:serialize(defaults[sel.value])};load();sel.onchange=load;
+    save.onclick=()=>db.doc(contentCol+'/'+sel.value.replace(/\W/g,'_')).set({tab:sel.value,text:ta.value}).then(()=>say('Saved. Guests see the change straight away.')).catch(()=>say('Could not save the changes.'));
+    reset.onclick=()=>db.doc(contentCol+'/'+sel.value.replace(/\W/g,'_')).delete().then(()=>say('Original content restored.')).catch(()=>say('Could not restore the content.'));
+    db.collection(contentCol).onSnapshot(s=>{content={};s.docs.forEach(x=>{const d=x.data();if(typeof d.text==='string'&&tabs.includes(d.tab))content[d.tab]=d.text});rebuild();if(!ta.matches(':focus'))load();refresh()},()=>say('Edited content could not be loaded.'));
+    window.sharePhoto=(name,url)=>db.doc('settings/photos/items/'+name.replace(/\W/g,'_').slice(0,80)).set({name,photo:url}).catch(()=>say('The photo was saved on this device only.'));
+    db.collection('settings/photos/items').onSnapshot(s=>{s.docs.forEach(x=>{const d=x.data();if(typeof d.name==='string'&&String(d.photo||'').startsWith('data:image/'))photos[d.name]=d.photo});refresh()},()=>{});
+    db.doc('settings/soldout').onSnapshot(s=>{soldOut=s.exists&&Array.isArray(s.data().names)?s.data().names:[];refresh()},()=>{});
+    const stockRows=()=>data['Food menu'].filter(r=>r[2]==='Order').map(r=>{const out=soldOut.includes(r[0]),li=el('li',r[0]+(out?': not available':': available')),b=el('button',out?'Mark available':'Mark not available');
+      b.onclick=()=>{b.disabled=true;db.doc('settings/soldout').set({names:out?soldOut.filter(n=>n!==r[0]):[...soldOut,r[0]]}).catch(()=>{b.disabled=false;say('Could not update availability.')})};li.append(b);return li});
+    const top=(head,deals)=>{const bar2=el('li');['Requests','Availability','Content','Settings'].forEach(s=>{const b=el('button',s);b.setAttribute('aria-pressed',sec===s);b.onclick=()=>{sec=s;window.adminRender()};bar2.append(b)});
+      return sec==='Requests'?[bar2,head]:sec==='Availability'?[bar2,...stockRows()]:sec==='Content'?[bar2,ed,...dishRows()]:[bar2,...deals,payRow(),splashRow()]};
+    if(!await user.isOwner())return;window.isAdmin=true;refresh();
+    let docs=[],open=false;
+    const tab=el('button','Admin');nav.append(tab);
+    const render=()=>{
+      if(!open)return;
+      const rows=docs.flatMap(d=>(d.data().items||[]).map((r,i)=>({d,r,i}))).sort((a,b)=>String(b.r.at).localeCompare(String(a.r.at)));
+      const deals=['Food menu','Book a room'].map(t=>{const li=el('li',t+' discount'),s=el('select');s.setAttribute('aria-label',t+' discount');
+        [0,5,10,15,20,25,30,50].forEach(v=>{const o=el('option',v+'%');o.value=v;s.append(o)});s.value=disc[t]||0;
+        s.onchange=()=>db.doc('settings/discounts').set({...disc,[t]:+s.value}).catch(()=>say('Could not save the discount.'));li.append(s);return li});
+      const st=r=>r.status||(r.done?'Done':'New');
+      const head=el('li',['New','In progress','Done','Cancelled'].map(s=>s+': '+rows.filter(x=>st(x.r)===s).length).join(', '));
+      list.replaceChildren(...top(head,deals),...(sec==='Requests'?rows:[]).map(({d,r,i})=>{
+        const li=el('li'),box=el('div',String(r.t));
+        box.append(el('small',(r.who||'Guest '+d.id.slice(-4))+', '+new Date(r.at).toLocaleString()));const at=String(r.t).split(' | Deliver to: ')[1];
+        if(at&&!/^(room\s*)?\d{1,4}$/i.test(at)){const a=el('a','Open in Google Maps');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(at);a.target='_blank';a.rel='noopener';box.append(a)}
+        const g=window.locs?.[d.id];
+        if(g?.pos){const a=el('a','Track guest (updated '+new Date(g.at).toLocaleTimeString()+')');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g.pos);a.target='_blank';a.rel='noopener';a.style.display='block';box.append(a)}
+        li.append(box);
+        const write=items=>db.doc('requests/'+d.id).set({items}).catch(()=>{say('Could not update. Try again.');render()});
+        const pick=el('select');pick.setAttribute('aria-label','Status of '+r.t);
+        ['New','In progress','Done','Cancelled'].forEach(s=>pick.append(el('option',s)));pick.value=st(r);
+        pick.onchange=()=>write(d.data().items.map((x,j)=>j===i?{...x,status:pick.value}:x));
+        const del=el('button','Delete');
+        del.onclick=()=>{if(del.textContent==='Delete'){del.textContent='Confirm delete';return}write(d.data().items.filter((x,j)=>j!==i))};
+        li.append(pick,del);
+        return li}));
+    };
+    nav.addEventListener('click',e=>{
+      open=e.target===tab;window.adminOpen=open;window.adminRender=render;
+      if(open){[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b===tab));list.className='';document.getElementById('dates').hidden=true;render()}
+      else tab.setAttribute('aria-pressed','false');
+    });
+    db.collection('locations').onSnapshot(s=>{window.locs=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));render()},()=>say('Guest locations could not load.'));
+    db.collection('requests').onSnapshot(s=>{docs=s.docs;render()},()=>say('The dashboard could not load requests.'));
+  }catch(e){say(off)}
+})();
+</script>
+<dialog id="langs" aria-label="Choose your language"><p>Choose your language</p><form method="dialog"><button value="0">English</button> <button value="1">Kiswahili</button> <button value="2">Luganda</button> <button value="3">Français</button></form></dialog>
+<script>
+(()=>{
+  const words={'Home':['Mwanzo','Awaka','Accueil'],'Favourites':['Vipendwa','Bye njagala','Favoris'],'Orders':['Maagizo','Bye nalagidde','Commandes'],'Menu':['Menyu','Olukalala','Menu'],'Latest dishes':['Vyakula vipya','Emmere empya','Nouveaux plats'],'Food menu':['Menyu ya chakula','Olukalala lw’emmere','Menu'],'Book a room':['Weka chumba','Kwata ekisenge','Réserver une chambre'],'Services':['Huduma','Empeereza','Services'],'Showroom':['Maonyesho','Ebifaananyi','Galerie'],'Hotel info':['Taarifa za hoteli','Ebikwata ku wooteeri','Infos hôtel'],
+  'Order':['Agiza','Lagira','Commander'],'Book':['Weka','Kwata','Réserver'],'Request':['Omba','Saba','Demander'],'Add photo':['Ongeza picha','Yongerako ekifaananyi','Ajouter une photo'],'Place order':['Tuma agizo','Weereza by’olagidde','Passer la commande'],'Remove':['Ondoa','Ggyawo','Retirer'],
+  'Breakfast':['Kifungua kinywa','Ekyenkya','Petit-déjeuner'],'Main meals':['Vyakula vikuu','Emmere enkulu','Plats principaux'],'Drinks':['Vinywaji','Ebyokunywa','Boissons'],'Budget rooms':['Vyumba vya bei nafuu','Ebisenge ebya layisi','Chambres économiques'],'Deluxe rooms':['Vyumba vya kifahari','Ebisenge eby’omutindo','Chambres de luxe'],
+  'Check in':['Kuingia','Okuyingira','Arrivée'],'Check out':['Kuondoka','Okufuluma','Départ'],'Your requests':['Maombi yako','By’osabye','Vos demandes'],'Pay by mobile money':['Lipa kwa simu','Sasula ne mobile money','Payer par mobile money'],'Send payment details':['Tuma taarifa za malipo','Weereza ebikwata ku nsasula','Envoyer le paiement'],'Use my location':['Tumia mahali nilipo','Kozesa we ndi','Utiliser ma position'],'Share my live location':['Shiriki mahali nilipo','Laga we ndi','Partager ma position']};
+  const orig=new WeakMap(),box=document.getElementById('langs');let lang=0;
+  const apply=()=>{const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){const o=orig.get(n)??n.nodeValue;orig.set(n,o);const t=words[o.trim()];const v=lang&&t?o.replace(o.trim(),t[lang-1]):o;if(n.nodeValue!==v)n.nodeValue=v}};
+  new MutationObserver(apply).observe(document.querySelector('main'),{childList:true,subtree:true});
+  const change=el('button','🌐 Language');change.onclick=()=>box.showModal();document.querySelector('h1').after(change);
+  box.onclose=()=>{if(box.returnValue)lang=+box.returnValue;apply()};
+  setTimeout(()=>{if(!box.open)box.showModal()},3300);
+})();
+</script>
+<dialog id="locask" aria-label="Location access"><form method="dialog"><p>Allow the hotel to see your location while this app is open? It is used to deliver your order. You can stop at any time.</p><button value="yes" class="go">Allow</button><button value="">Not now</button></form></dialog>
+<dialog id="account" aria-label="Sign up"><form method="dialog"><p>Sign up to order</p><input id="gname" required placeholder="Your name" aria-label="Your name"> <input id="gphone" type="tel" required placeholder="Phone number" aria-label="Phone number"><button type="button" id="send">Get code</button><p id="demo" role="status"></p><input id="otp" inputmode="numeric" maxlength="6" required placeholder="6-digit code" aria-label="6-digit code"><button value="save" id="verify" class="go">Verify and continue</button><button value="" formnovalidate>Cancel</button></form></dialog>
+<script>
+(()=>{
+  const box=document.getElementById('account'),name=document.getElementById('gname'),phone=document.getElementById('gphone'),btn=el('button','Sign up or sign in');
+  let sentCode=null;const otp=document.getElementById('otp'),demo=document.getElementById('demo');
+  document.getElementById('send').onclick=()=>{if(!phone.value.trim()){demo.textContent='Enter your phone number first.';return}
+    const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');sentCode={code,phone:phone.value.trim(),until:Date.now()+300000};
+    demo.textContent='Demo only, no SMS is sent. Your code is '+code+'. It lasts 5 minutes.'};
+  document.getElementById('verify').onclick=e=>{if(!sentCode||otp.value.trim()!==sentCode.code||phone.value.trim()!==sentCode.phone||Date.now()>sentCode.until){e.preventDefault();demo.textContent='That code is wrong or has expired. Tap Get code for a new one.'}else{sentCode=null;otp.value='';demo.textContent=''}};
+  window.setGuest=p=>{window.who=p.name+', '+p.phone;name.value=p.name;phone.value=p.phone;btn.hidden=true};
+  window.needAccount=()=>{if(window.who)return false;box.returnValue='';box.showModal();return true};
+  window.signOut=()=>{window.who='';name.value=phone.value='';btn.textContent='Sign up or sign in';btn.hidden=false};
+  btn.onclick=()=>{box.returnValue='';box.showModal()};document.querySelector('h1').after(btn);
+  box.onclose=()=>{if(box.returnValue!=='save'||!name.value.trim()||!phone.value.trim())return;const p={name:name.value.trim(),phone:phone.value.trim()};window.setGuest(p);window.saveProfile?.(p);
+    const ask=document.getElementById('locask'),live=document.getElementById('live');if(!live.hidden&&live.textContent==='Share my live location'){ask.returnValue='';ask.showModal()}};
+  document.getElementById('locask').onclose=e=>{if(e.target.returnValue==='yes')document.getElementById('live').click()};
+})();
+</script>
+<script>
+(()=>{
+  const bar=el('div');bar.id='bar';
+  const open=t=>nav.querySelector('[data-tab="'+t+'"]').click();
+  const favourites=()=>{open('Food menu');document.getElementById('dates').hidden=true;list.className='';
+    const names=Object.keys(favs);
+    list.dataset.v='';list.replaceChildren(...(names.length?names.map(n=>{const li=el('li'),d=el('div',n),v=el('button','View'),x=el('button','Remove');v.className='go';
+      v.onclick=()=>{open(favs[n]);mark('')};x.onclick=()=>{delete favs[n];keepFavs();favourites()};li.append(d,v,x);return li}):[el('li','Tap ♡ beside a dish, room or service to save it here.')]))};
+  const orders=()=>{open('Food menu');list.hidden=true;if(!cart.length&&!sent.length){list.hidden=false;list.className='';list.replaceChildren(el('li','You have no orders yet. Add something from the menu.'))}};
+  const panel=rows=>{open('Food menu');document.getElementById('dates').hidden=true;list.className='';list.dataset.v='';list.replaceChildren(...rows);mark('Menu')};
+  const row=(text,label,fn)=>{const li=el('li',text);if(label){const b=el('button',label);b.className='go';b.onclick=fn;li.append(b)}return li};
+  const back=()=>row('','Back to menu',more),info=t=>panel([row(t),back()]);
+  const dialog=id=>{const d=document.getElementById(id);d.returnValue='';d.showModal()};
+  const status=async only=>{if(!window.getOrders)return info('Order tracking is not available in this view.');
+    try{const items=(await window.getOrders()).map(x=>({...x,s:x.status||(x.done?'Done':'New')})).filter(x=>!only||x.s!=='New').reverse();
+      panel([...(items.length?items.map(x=>row(x.t.split(' | ')[0]+': '+x.s)):[row(only?'No updates yet.':'You have no orders yet.')]),back()])}catch(e){info('Could not load your orders. Try again.')}};
+  const address=()=>{const i=el('input'),spot=document.getElementById('spot');i.value=spot.value;i.placeholder='Room number or address';i.setAttribute('aria-label',i.placeholder);
+    const li=row('','Save address',()=>{spot.value=i.value.trim();try{localStorage.setItem('address',spot.value)}catch(e){}info('Address saved.')});li.prepend(i);panel([li,back()])};
+  const message=()=>{const i=el('input');i.placeholder='Write to the hotel';i.setAttribute('aria-label',i.placeholder);
+    const li=row('','Send',()=>{const t=i.value.trim();if(!t||needAccount())return;sent.push('Message: '+t);draw();info('Message added to the hotel’s requests. Check the line at the top to confirm it was sent.')});li.prepend(i);panel([li,back()])};
+  const offers=()=>info('Current offers: food '+(disc['Food menu']||0)+'% off, rooms '+(disc['Book a room']||0)+'% off. Coupon codes are not available yet.');
+  const logout=()=>{const live=document.getElementById('live');if(live.textContent==='Stop sharing')live.click();cart=[];drawCart();window.signOut();info('You are logged out of this app. You are still signed in to Claude.')};
+  const remove=()=>panel([row('Delete your account? This removes your saved name, phone number, shared location, favourites and address from this app. Orders you already placed stay with the hotel, including the name and phone number you gave.'),
+    row('','Yes, delete my account',async()=>{try{if(window.wipe)await window.wipe();localStorage.removeItem('favs');localStorage.removeItem('address')}catch(e){return info('Your account could not be deleted. Please try again.')}
+      favs={};document.getElementById('spot').value='';logout();info('Your account details were deleted.')}),back()]);
+  const more=()=>{panel([['Personal info',()=>dialog('account')],['Profile',()=>info(window.who?'Signed in as '+window.who:'You have not signed up yet.')],['My orders',()=>{go.Orders();mark('Orders')}],['Track order',()=>status(false)],['Notifications',()=>status(true)],
+    ['QR scan',()=>info('QR scanning is coming soon.')],['Address',address],['Message',message],['Coupons and offers',offers],['Refer and earn',()=>info('Tell a friend about Kamwe Kamwe Hotel and Spa. Referral rewards are not available yet.')],['Language',()=>dialog('langs')],['More',()=>open('Hotel info')],['Log out',logout],['Delete account',remove]].map(([n,f])=>row('',n,f)));list.className='hub'};
+  try{document.getElementById('spot').value=localStorage.getItem('address')||''}catch(e){}
+  const go={Home:()=>open('Showroom'),Favourites:favourites,Orders:orders,Menu:()=>more()};
+  const mark=k=>[...bar.children].forEach(b=>b.setAttribute('aria-current',b.dataset.k===k));
+  Object.keys(go).forEach(k=>{const b=el('button',k);b.dataset.k=k;if(k==='Menu'){const i=el('span','☰');i.setAttribute('aria-hidden','true');i.style.cssText='display:block;font-size:1.4rem;line-height:1.1';b.prepend(i)}b.onclick=()=>{go[k]();mark(k);scrollTo(0,0)};bar.append(b)});
+  nav.addEventListener('click',e=>{if(e.isTrusted)mark('')});
+  document.querySelector('main').append(bar);mark('');
+})();
+</script>
+<script>
+(()=>{
+  const box=document.getElementById('search');
+  box.oninput=()=>{if(window.adminOpen)return;const q=box.value.trim().toLowerCase();
+    if(!q){show(current);return}
+    const hits=[];Object.keys(data).forEach(t=>data[t].forEach(r=>{if(r.length>1&&(r[0]+' '+r[1]).toLowerCase().includes(q))hits.push([r[0],r[1],t])}));
+    document.getElementById('dates').hidden=true;list.className='';list.hidden=false;list.dataset.v='';
+    list.replaceChildren(...(hits.length?hits.slice(0,30).map(([n,note,t])=>{const li=el('li'),d=el('div',n);d.append(el('small',note+' ('+t+')'));const b=el('button','Go');b.className='go';b.onclick=()=>{box.value='';nav.querySelector('[data-tab="'+t+'"]').click()};li.append(d,b);return li}):[el('li','Nothing found. Try another word.')]))};
+})();
+</script>
+<script>
+(()=>{
+  const s=document.getElementById('splash'),d=document.getElementById('dish'),foods=(()=>{try{const f=JSON.parse(localStorage.getItem('splashFoods'));if(Array.isArray(f)&&f.length&&f.length<=12)return f.map(x=>String(x).slice(0,12))}catch(e){}return ['🍛','🍲','🍗','🐟','🍌','🍍','🥭','🍵','🍞','🍓']})();
+  let i=0;const tick=setInterval(()=>{i=(i+1)%foods.length;d.textContent=foods[i];d.style.animation='none';void d.offsetWidth;d.style.animation=''},500);
+  const end=()=>{clearInterval(tick);s.classList.add('gone');setTimeout(()=>s.remove(),600)};
+  s.onclick=end;setTimeout(end,3200);
+})();
+</script>
+<dialog id="detail" aria-label="Meal details"><div id="dbody"></div><form method="dialog"><button id="dadd" value="add" class="go">+ Add to order</button><button value="">Close</button></form></dialog>
+<script>
+function detail(name,priceText,desc,addFn){
+  const dlg=document.getElementById('detail'),b=document.getElementById('dbody');
+  const kids=[];if(photos[name]){const i=el('img');i.src=photos[name];i.alt=name;i.style.cssText='width:100%;max-height:11rem;object-fit:cover;border-radius:.5rem';kids.push(i)}
+  const h=el('h2',name);h.style.cssText='margin:.5rem 0 0;font:600 1.3rem Georgia,serif';kids.push(h,el('p',priceText),el('p',desc||'No description yet.'));
+  b.replaceChildren(...kids);dlg.returnValue='';dlg.onclose=()=>{if(dlg.returnValue==='add')addFn()};dlg.showModal();
+}
+</script>
+<dialog id="photo" aria-label="Photo"><img id="pimg" alt=""><form method="dialog"><button id="pchange" type="button" hidden>Change photo</button><button value="">Close</button></form></dialog>
+<script>
+function viewPhoto(name,input){
+  const d=document.getElementById('photo'),i=document.getElementById('pimg'),c=document.getElementById('pchange');
+  i.src=photos[name];i.alt=name;i.onclick=()=>d.close();
+  c.hidden=!window.isAdmin;c.onclick=()=>{d.close();input.click()};d.showModal();
+}
+</script>
+</body>
+</html>
